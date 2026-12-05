@@ -8,20 +8,24 @@ Built by **Somu Maity** as part of the **SkillMe Flutter Internship Program** (W
 
 ## 📱 Screenshots
 
-### Home – recipe grid
-<img src="Screenshots/home.png" alt="Home screen with recipe grid" width="700">
+### Home - recipe grid
+![Home screen](Screenshots/home.png)
 
-### Live search with category filter
-<img src="Screenshots/search.png" alt="Search results for chicken" width="700">
+### Live search and category filter
+![Search results](Screenshots/search.png)
 
-### Empty state – "No recipes found"
-<img src="Screenshots/empty_state.png" alt="No recipes found message" width="700">
+### Empty state - "No recipes found"
+![No recipes found](Screenshots/empty_state.png)
 
 ### Recipe detail with favourite heart
-<img src="Screenshots/detail.png" alt="Chicken Handi recipe detail" width="700">
+![Recipe detail](Screenshots/detail.png)
 
 ### Favourites tab
-<img src="Screenshots/favourites.png" alt="Favourites tab with saved recipe" width="700">
+![Favourites tab](Screenshots/favourites.png)
+
+### More screens
+![Apple Frangipan Tart detail](Screenshots/detail_apple_tart.png)
+![Home screen scrolled](Screenshots/home_scrolled.png)
 
 ---
 
@@ -65,6 +69,7 @@ lib/
 └── Widgets/
     ├── recipe_card.dart
     └── recipe_grid.dart
+Screenshots/
 ```
 
 ## 🚀 Run it
@@ -83,4 +88,4 @@ flutter run -d chrome
 Recipe images from [TheMealDB](https://www.themealdb.com/) · Built during the [SkillMe](https://www.skill-meintern.in) Flutter internship
 
 ## 👤 Author
-**Somu Maity** – [GitHub](https://github.com/Somu2005-maity)
+**Somu Maity** - [GitHub](https://github.com/Somu2005-maity)
