@@ -1,4 +1,4 @@
-import '../models/recipe.dart';
+import '../Models/recipe.dart';
 
 // Image URLs come from TheMealDB. Open each one in a browser to confirm it
 // still loads; the app shows a fallback icon if one is broken.

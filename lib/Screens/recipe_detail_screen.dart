@@ -1,16 +1,46 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/recipe.dart';
+import '../Models/recipe.dart';
 
-class RecipeDetailScreen extends StatelessWidget {
+class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
-  const RecipeDetailScreen({super.key, required this.recipe});
+  final bool isFavourite;
+  final VoidCallback onToggleFavourite;
+
+  const RecipeDetailScreen({
+    super.key,
+    required this.recipe,
+    required this.isFavourite,
+    required this.onToggleFavourite,
+  });
+
+  @override
+  State<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
+}
+
+class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
+  late bool _isFavourite = widget.isFavourite;
+
+  void _toggle() {
+    widget.onToggleFavourite(); // update the shared list in the parent
+    setState(() => _isFavourite = !_isFavourite); // update this screen's heart
+  }
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-
+    final recipe = widget.recipe;
     return Scaffold(
-      appBar: AppBar(title: Text(recipe.name)),
+      appBar: AppBar(
+        title: Text(recipe.name),
+        actions: [
+          IconButton(
+            icon: Icon(
+              _isFavourite ? Icons.favorite : Icons.favorite_border,
+              color: _isFavourite ? Colors.red : null,
+            ),
+            onPressed: _toggle,
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -21,14 +51,8 @@ class RecipeDetailScreen extends StatelessWidget {
               child: Image.network(
                 recipe.imageUrl,
                 fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const Center(child: CircularProgressIndicator());
-                },
-                errorBuilder: (context, error, stack) => Container(
-                  color: Colors.grey.shade300,
-                  child: const Icon(Icons.restaurant, size: 64),
-                ),
+                errorBuilder: (_, __, ___) =>
+                    const Center(child: Icon(Icons.broken_image, size: 60)),
               ),
             ),
             Padding(
@@ -36,13 +60,15 @@ class RecipeDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(recipe.name, style: textTheme.headlineSmall),
-                  const SizedBox(height: 12),
+                  Text(recipe.name,
+                      style: const TextStyle(
+                          fontSize: 24, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
                     children: [
                       Chip(
-                        avatar: const Icon(Icons.category_outlined, size: 18),
+                        avatar: const Icon(Icons.category, size: 18),
                         label: Text(recipe.category),
                       ),
                       Chip(
@@ -51,11 +77,13 @@ class RecipeDetailScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
-                  Text('Ingredients', style: textTheme.titleLarge),
+                  const SizedBox(height: 16),
+                  const Text('Ingredients',
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
-                  for (final item in recipe.ingredients)
-                    Padding(
+                  ...recipe.ingredients.map(
+                    (item) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,11 +93,14 @@ class RecipeDetailScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                  const SizedBox(height: 20),
-                  Text('Instructions', style: textTheme.titleLarge),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text('Instructions',
+                      style: TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
                   Text(recipe.instructions,
-                      style: textTheme.bodyLarge?.copyWith(height: 1.5)),
+                      style: const TextStyle(height: 1.5)),
                 ],
               ),
             ),

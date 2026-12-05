@@ -1,11 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/recipe.dart';
+import '../Models/recipe.dart';
 
 class RecipeCard extends StatelessWidget {
   final Recipe recipe;
-  final VoidCallback onTap;
+  final bool isFavourite;
+  final VoidCallback? onTap;
+  final VoidCallback? onFavouriteTap;
 
-  const RecipeCard({super.key, required this.recipe, required this.onTap});
+  const RecipeCard({
+    super.key,
+    required this.recipe,
+    this.isFavourite = false,
+    this.onTap,
+    this.onFavouriteTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,29 +26,62 @@ class RecipeCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 130, // fixed image height
-              width: double.infinity,
-              child: Image.network(
-                recipe.imageUrl,
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const Center(child: CircularProgressIndicator());
-                },
-                errorBuilder: (context, error, stack) => Container(
-                  color: Colors.grey.shade300,
-                  child: const Icon(Icons.restaurant, size: 40),
+            Stack(
+              children: [
+                SizedBox(
+                  height: 130,
+                  width: double.infinity,
+                  child: Image.network(
+                    recipe.imageUrl,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) =>
+                        progress == null
+                            ? child
+                            : const Center(child: CircularProgressIndicator()),
+                    errorBuilder: (_, __, ___) => const Center(
+                      child: Icon(Icons.broken_image, size: 40),
+                    ),
+                  ),
                 ),
-              ),
+                Positioned(
+                  top: 6,
+                  right: 6,
+                  child: Material(
+                    color: Colors.white70,
+                    shape: const CircleBorder(),
+                    child: IconButton(
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        isFavourite ? Icons.favorite : Icons.favorite_border,
+                        color: isFavourite ? Colors.red : Colors.black54,
+                      ),
+                      onPressed: onFavouriteTap,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Text(
-                recipe.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      recipe.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.bold),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${recipe.category} · ${recipe.area}',
+                      style: TextStyle(
+                          fontSize: 12, color: Colors.grey.shade600),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
