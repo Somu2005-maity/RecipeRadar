@@ -25,6 +25,12 @@ class _HomeScreenState extends State<HomeScreen> {
   String _query = '';
   String? _selectedCategory;
 
+  @override
+  void initState() {
+    super.initState();
+    AppState.instance.fetchLiveRecipes();
+  }
+
   List<String> get _categories =>
       AppState.instance.allRecipes.map((r) => r.category).toSet().toList()..sort();
 
@@ -54,7 +60,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final results = _filtered;
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final surfaceCard = isDark ? const Color(0xFF1F1B18) : Colors.white;
@@ -197,13 +202,30 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 4),
             Expanded(
-              child: results.isEmpty
-                  ? _EmptyState(onClear: _clearFilters)
-                  : RecipeGrid(
-                      recipes: results,
-                      isFavourite: widget.isFavourite,
-                      onToggleFavourite: widget.onToggleFavourite,
-                    ),
+              child: ListenableBuilder(
+                listenable: AppState.instance,
+                builder: (context, _) {
+                  final liveResults = _filtered;
+                  if (AppState.instance.isLoadingApi && liveResults.isEmpty) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return Column(
+                    children: [
+                      if (AppState.instance.isLoadingApi)
+                        const LinearProgressIndicator(minHeight: 2),
+                      Expanded(
+                        child: liveResults.isEmpty
+                            ? _EmptyState(onClear: _clearFilters)
+                            : RecipeGrid(
+                                recipes: liveResults,
+                                isFavourite: widget.isFavourite,
+                                onToggleFavourite: widget.onToggleFavourite,
+                              ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
           ],
         ),

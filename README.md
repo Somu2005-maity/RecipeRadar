@@ -6,16 +6,18 @@ A modern Flutter recipe discovery and meal-planning app with a **Book of Recipes
 
 ## ✨ Features
 
+- **Live TheMealDB API (Week 3)**: Fetches live recipes over HTTP (`http` package) with automatic offline fallback.
 - **Book of Recipes Opening**: Animated 3D book-cover intro that opens into the app.
-- **Login & Guest Mode**: Email/password sign-in with validation, or **Continue as Guest**.
+- **Login, OTP & Security**: Email/password sign-in with 6-digit OTP verification, **Continue as Guest**, and **Security & Privacy** settings (2-step OTP & 4-digit App PIN lock).
 - **Dark & Light Mode**: Full Material 3 dark and light themes with instant toggle from the header or **More** menu.
 - **Discover & Filter**: Search recipes by name and filter by category chips.
 - **Add Recipe**: Create and save custom recipes with ingredients, calories (`kcal`), and step-by-step cooking instructions.
 - **Recipe Details**: Collapsible hero image, checkable ingredients list, calorie badge, and numbered cooking instructions.
 - **Favourites**: Save/unsave recipes with a live badge counter on the navigation bar.
-- **Calorie Calculator**: Select recipes and adjust servings to calculate total meal calories.
+- **Calorie Calculator & Everyday Food Tracker**: Calculate total meal calories by servings and log daily meals (`Breakfast`, `Lunch`, `Dinner`, `Snack`).
 - **Activity History**: Track login history, recently viewed recipes, and newly added recipes.
 - **Weekly Meal & To-Do**: Plan weekly meals (`Monday`–`Sunday`) with portion counts and completion checkboxes.
+- **Feedback**: Rate the app (1–5 stars) and submit categorized feedback.
 # RecipeRadar 🍳
 
 A Flutter recipe finder that searches **real recipes** from the free [TheMealDB](https://www.themealdb.com/api.php) API and lets you save favourites.
@@ -158,9 +160,11 @@ lib/
 │   └── recipes.dart                   # Built-in recipe dataset
 ├── Models/
 │   └── recipe.dart                    # Recipe data model (with calories)
+├── Services/
+│   └── meal_api_service.dart          # TheMealDB HTTP REST API client
 ├── Screens/
 │   ├── book_cover_screen.dart         # 3D Book of Recipes opening animation
-│   ├── login_screen.dart              # Sign in & Guest access
+│   ├── login_screen.dart              # Sign in, 6-digit OTP & Guest access
 │   ├── main_screen.dart               # Bottom NavigationBar (Discover, Favourites, More)
 │   ├── home_screen.dart               # Search, category chips, recipe grid, Add Recipe FAB
 │   ├── favourites_screen.dart         # Saved recipes tab
@@ -169,7 +173,10 @@ lib/
 │   ├── more_screen.dart               # Profile, Dark Mode toggle, tools & sign out
 │   ├── history_screen.dart            # Viewed, Login, and Added recipe history
 │   ├── calorie_calculator_screen.dart # Meal & serving calorie calculator
-│   └── weekly_meal_todo_screen.dart   # Weekly meal & portion to-do planner
+│   ├── food_tracker_screen.dart       # Everyday food & calorie intake tracker
+│   ├── weekly_meal_todo_screen.dart   # Weekly meal & portion to-do planner
+│   ├── feedback_screen.dart           # Star rating & feedback form
+│   └── security_screen.dart           # 2-Step OTP & App PIN Lock settings
 └── Widgets/
     ├── recipe_card.dart               # Modern recipe card with Hero image & favourite toggle
     └── recipe_grid.dart               # Responsive 2-column / 4-column grid

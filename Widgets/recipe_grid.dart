@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../Models/recipe.dart';
-import '../Screens/recipe_detail_screen.dart';
 import 'recipe_card.dart';
 
 /// Shared grid used by both the Home and Favourites tabs.

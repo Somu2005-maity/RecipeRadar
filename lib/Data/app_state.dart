@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../Data/recipes.dart';
 import '../Models/recipe.dart';
+import '../Services/meal_api_service.dart';
 
 class LoginRecord {
   final String email;
@@ -21,10 +22,16 @@ class AppState extends ChangeNotifier {
   static final AppState instance = AppState._();
 
   final List<Recipe> _customRecipes = [];
+  final List<Recipe> _apiRecipes = [];
   final List<LoginRecord> _loginHistory = [];
   final List<RecipeViewRecord> _viewHistory = [];
+  bool isLoadingApi = false;
+  String? apiError;
 
-  List<Recipe> get allRecipes => [..._customRecipes, ...recipes];
+  List<Recipe> get allRecipes => [
+        ..._customRecipes,
+        ...(_apiRecipes.isNotEmpty ? _apiRecipes : recipes),
+      ];
   List<Recipe> get addedRecipes => List.unmodifiable(_customRecipes);
   List<LoginRecord> get loginHistory => List.unmodifiable(_loginHistory);
   List<RecipeViewRecord> get viewHistory => List.unmodifiable(_viewHistory);
@@ -44,6 +51,25 @@ class AppState extends ChangeNotifier {
       RecipeViewRecord(recipe: recipe, timestamp: DateTime.now()),
     );
     notifyListeners();
+  }
+
+  Future<void> fetchLiveRecipes([String query = '']) async {
+    isLoadingApi = true;
+    apiError = null;
+    notifyListeners();
+    try {
+      final fetched = await MealApiService.fetchRecipes(query);
+      if (fetched.isNotEmpty) {
+        _apiRecipes
+          ..clear()
+          ..addAll(fetched);
+      }
+    } catch (e) {
+      apiError = e.toString();
+    } finally {
+      isLoadingApi = false;
+      notifyListeners();
+    }
   }
 
   void addRecipe(Recipe recipe) {

@@ -38,7 +38,7 @@ class RecipeCard extends StatelessWidget {
                         progress == null
                             ? child
                             : const Center(child: CircularProgressIndicator()),
-                    errorBuilder: (_, __, ___) => const Center(
+                    errorBuilder: (_, _, _) => const Center(
                       child: Icon(Icons.broken_image, size: 40),
                     ),
                   ),
