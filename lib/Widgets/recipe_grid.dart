@@ -1,23 +1,23 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../Models/recipe.dart';
+import '../Providers/favourites_provider.dart';
 import '../Screens/recipe_detail_screen.dart';
 import 'recipe_card.dart';
 
 /// Shared grid used by both the Home and Favourites tabs.
 class RecipeGrid extends StatelessWidget {
   final List<Recipe> recipes;
-  final bool Function(Recipe) isFavourite;
-  final void Function(Recipe) onToggleFavourite;
 
   const RecipeGrid({
     super.key,
     required this.recipes,
-    required this.isFavourite,
-    required this.onToggleFavourite,
   });
 
   @override
   Widget build(BuildContext context) {
+    final favProvider = context.watch<FavouritesProvider>();
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final columns = constraints.maxWidth >= 800 ? 4 : 2;
@@ -34,16 +34,13 @@ class RecipeGrid extends StatelessWidget {
             final recipe = recipes[index];
             return RecipeCard(
               recipe: recipe,
-              isFavourite: isFavourite(recipe),
-              onFavouriteTap: () => onToggleFavourite(recipe),
+              isFavourite: favProvider.isFavourite(recipe),
+              onFavouriteTap: () =>
+                  context.read<FavouritesProvider>().toggleFavourite(recipe),
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => RecipeDetailScreen(
-                    recipe: recipe,
-                    isFavourite: isFavourite(recipe),
-                    onToggleFavourite: () => onToggleFavourite(recipe),
-                  ),
+                  builder: (_) => RecipeDetailScreen(recipe: recipe),
                 ),
               ),
             );

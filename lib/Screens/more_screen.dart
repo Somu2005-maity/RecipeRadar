@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../Data/app_state.dart';
-import '../Models/recipe.dart';
+import '../Providers/favourites_provider.dart';
 import 'calorie_calculator_screen.dart';
 import 'feedback_screen.dart';
 import 'food_tracker_screen.dart';
@@ -13,22 +14,18 @@ class MoreScreen extends StatelessWidget {
   final ThemeMode themeMode;
   final VoidCallback onToggleTheme;
   final String? userEmail;
-  final int favouritesCount;
-  final bool Function(Recipe) isFavourite;
-  final void Function(Recipe) onToggleFavourite;
 
   const MoreScreen({
     super.key,
     required this.themeMode,
     required this.onToggleTheme,
-    required this.favouritesCount,
-    required this.isFavourite,
-    required this.onToggleFavourite,
     this.userEmail,
   });
 
   @override
   Widget build(BuildContext context) {
+    final favouritesCount =
+        context.watch<FavouritesProvider>().favourites.length;
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardBg = isDark ? const Color(0xFF1F1B18) : Colors.white;
@@ -155,10 +152,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => HistoryScreen(
-                          isFavourite: isFavourite,
-                          onToggleFavourite: onToggleFavourite,
-                        ),
+                        builder: (_) => const HistoryScreen(),
                       ),
                     ),
                   ),

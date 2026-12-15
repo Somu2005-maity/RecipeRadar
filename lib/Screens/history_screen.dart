@@ -1,17 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../Data/app_state.dart';
-import '../Models/recipe.dart';
 import 'recipe_detail_screen.dart';
 
 class HistoryScreen extends StatelessWidget {
-  final bool Function(Recipe) isFavourite;
-  final void Function(Recipe) onToggleFavourite;
-
-  const HistoryScreen({
-    super.key,
-    required this.isFavourite,
-    required this.onToggleFavourite,
-  });
+  const HistoryScreen({super.key});
 
   String _formatTime(DateTime dt) {
     final h = dt.hour.toString().padLeft(2, '0');
@@ -71,12 +63,8 @@ class HistoryScreen extends StatelessWidget {
                               onTap: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) => RecipeDetailScreen(
-                                    recipe: item.recipe,
-                                    isFavourite: isFavourite(item.recipe),
-                                    onToggleFavourite: () =>
-                                        onToggleFavourite(item.recipe),
-                                  ),
+                                  builder: (_) =>
+                                      RecipeDetailScreen(recipe: item.recipe),
                                 ),
                               ),
                             ),
@@ -130,12 +118,8 @@ class HistoryScreen extends StatelessWidget {
                               onTap: () => Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) => RecipeDetailScreen(
-                                    recipe: recipe,
-                                    isFavourite: isFavourite(recipe),
-                                    onToggleFavourite: () =>
-                                        onToggleFavourite(recipe),
-                                  ),
+                                  builder: (_) =>
+                                      RecipeDetailScreen(recipe: recipe),
                                 ),
                               ),
                             ),

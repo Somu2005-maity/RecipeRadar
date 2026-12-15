@@ -1,21 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import '../Models/recipe.dart';
+import 'package:provider/provider.dart';
+import '../Providers/favourites_provider.dart';
 import '../Widgets/recipe_grid.dart';
 
 class FavouritesScreen extends StatelessWidget {
-  final List<Recipe> favourites;
-  final bool Function(Recipe) isFavourite;
-  final void Function(Recipe) onToggleFavourite;
-
-  const FavouritesScreen({
-    super.key,
-    required this.favourites,
-    required this.isFavourite,
-    required this.onToggleFavourite,
-  });
+  const FavouritesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final favourites = context.watch<FavouritesProvider>().favourites;
     final primary = Theme.of(context).colorScheme.primary;
     final onSurface = Theme.of(context).colorScheme.onSurface;
     final subtitleColor = Theme.of(context).brightness == Brightness.dark
@@ -44,7 +37,7 @@ class FavouritesScreen extends StatelessWidget {
                   Text(
                     favourites.isEmpty
                         ? 'Your saved recipes will appear here'
-                        : '${favourites.length} saved ${favourites.length == 1 ? 'recipe' : 'recipes'}',
+                        : '${favourites.length} saved ${favourites.length == 1 ? 'recipe' : 'recipes'} (available offline)',
                     style: TextStyle(
                       fontSize: 13,
                       color: subtitleColor,
@@ -92,11 +85,7 @@ class FavouritesScreen extends StatelessWidget {
                         ),
                       ),
                     )
-                  : RecipeGrid(
-                      recipes: favourites,
-                      isFavourite: isFavourite,
-                      onToggleFavourite: onToggleFavourite,
-                    ),
+                  : RecipeGrid(recipes: favourites),
             ),
           ],
         ),

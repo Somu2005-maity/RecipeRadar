@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import '../Models/recipe.dart';
+import 'package:provider/provider.dart';
+import '../Providers/favourites_provider.dart';
 import 'favourites_screen.dart';
 import 'home_screen.dart';
 import 'more_screen.dart';
 
-/// Parent widget that owns the favourites list so both tabs share the same data.
+/// Parent widget that hosts the 3 main tabs.
 class MainScreen extends StatefulWidget {
   final ThemeMode themeMode;
   final VoidCallback onToggleTheme;
@@ -23,45 +24,22 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
-  final List<Recipe> _favourites = [];
-
-  bool _isFavourite(Recipe recipe) =>
-      _favourites.any((r) => r.id == recipe.id);
-
-  void _toggleFavourite(Recipe recipe) {
-    setState(() {
-      if (_isFavourite(recipe)) {
-        _favourites.removeWhere((r) => r.id == recipe.id);
-      } else {
-        _favourites.add(recipe);
-      }
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
+    final favCount = context.watch<FavouritesProvider>().favourites.length;
+
     return Scaffold(
       // IndexedStack keeps the Home tab's search text when switching tabs
       body: IndexedStack(
         index: _currentIndex,
         children: [
-          HomeScreen(
-            isFavourite: _isFavourite,
-            onToggleFavourite: _toggleFavourite,
-            onToggleTheme: widget.onToggleTheme,
-          ),
-          FavouritesScreen(
-            favourites: _favourites,
-            isFavourite: _isFavourite,
-            onToggleFavourite: _toggleFavourite,
-          ),
+          HomeScreen(onToggleTheme: widget.onToggleTheme),
+          const FavouritesScreen(),
           MoreScreen(
             themeMode: widget.themeMode,
             onToggleTheme: widget.onToggleTheme,
             userEmail: widget.userEmail,
-            favouritesCount: _favourites.length,
-            isFavourite: _isFavourite,
-            onToggleFavourite: _toggleFavourite,
           ),
         ],
       ),
@@ -86,13 +64,13 @@ class _MainScreenState extends State<MainScreen> {
             ),
             NavigationDestination(
               icon: Badge(
-                isLabelVisible: _favourites.isNotEmpty,
-                label: Text('${_favourites.length}'),
+                isLabelVisible: favCount > 0,
+                label: Text('$favCount'),
                 child: const Icon(Icons.favorite_outline),
               ),
               selectedIcon: Badge(
-                isLabelVisible: _favourites.isNotEmpty,
-                label: Text('${_favourites.length}'),
+                isLabelVisible: favCount > 0,
+                label: Text('$favCount'),
                 child: const Icon(Icons.favorite),
               ),
               label: 'Favourites',

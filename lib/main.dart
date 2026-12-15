@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'Providers/favourites_provider.dart';
 import 'Screens/book_cover_screen.dart';
 
 void main() => runApp(const RecipeRadarApp());
@@ -53,7 +55,9 @@ class _RecipeRadarAppState extends State<RecipeRadarApp> {
       bodyMedium: TextStyle(height: 1.45),
     );
 
-    return MaterialApp(
+    return ChangeNotifierProvider(
+      create: (_) => FavouritesProvider()..loadFavourites(),
+      child: MaterialApp(
       title: 'RecipeRadar',
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
@@ -133,6 +137,7 @@ class _RecipeRadarAppState extends State<RecipeRadarApp> {
         themeMode: _themeMode,
         onToggleTheme: _toggleTheme,
       ),
+    ),
     );
   }
 }

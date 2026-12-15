@@ -1,17 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../Data/app_state.dart';
 import '../Models/recipe.dart';
+import '../Providers/favourites_provider.dart';
 
 class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
-  final bool isFavourite;
-  final VoidCallback onToggleFavourite;
 
   const RecipeDetailScreen({
     super.key,
     required this.recipe,
-    required this.isFavourite,
-    required this.onToggleFavourite,
   });
 
   @override
@@ -19,18 +17,12 @@ class RecipeDetailScreen extends StatefulWidget {
 }
 
 class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
-  late bool _isFavourite = widget.isFavourite;
   final Set<int> _checkedIngredients = {};
 
   @override
   void initState() {
     super.initState();
     AppState.instance.recordRecipeView(widget.recipe);
-  }
-
-  void _toggle() {
-    widget.onToggleFavourite();
-    setState(() => _isFavourite = !_isFavourite);
   }
 
   void _toggleIngredient(int index) {
@@ -60,6 +52,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final recipe = widget.recipe;
+    final isFavourite = context.watch<FavouritesProvider>().isFavourite(recipe);
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardBg = isDark ? const Color(0xFF1F1B18) : Colors.white;
@@ -94,14 +87,15 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                   backgroundColor: Colors.black.withValues(alpha: 0.45),
                   child: IconButton(
                     icon: Icon(
-                      _isFavourite
+                      isFavourite
                           ? Icons.favorite_rounded
                           : Icons.favorite_border_rounded,
-                      color: _isFavourite
+                      color: isFavourite
                           ? const Color(0xFFEF4444)
                           : Colors.white,
                     ),
-                    onPressed: _toggle,
+                    onPressed: () =>
+                        context.read<FavouritesProvider>().toggleFavourite(recipe),
                   ),
                 ),
               ),

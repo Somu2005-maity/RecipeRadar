@@ -5,14 +5,10 @@ import '../Widgets/recipe_grid.dart';
 import 'add_recipe_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  final bool Function(Recipe) isFavourite;
-  final void Function(Recipe) onToggleFavourite;
   final VoidCallback onToggleTheme;
 
   const HomeScreen({
     super.key,
-    required this.isFavourite,
-    required this.onToggleFavourite,
     required this.onToggleTheme,
   });
 
@@ -216,11 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Expanded(
                         child: liveResults.isEmpty
                             ? _EmptyState(onClear: _clearFilters)
-                            : RecipeGrid(
-                                recipes: liveResults,
-                                isFavourite: widget.isFavourite,
-                                onToggleFavourite: widget.onToggleFavourite,
-                              ),
+                            : RecipeGrid(recipes: liveResults),
                       ),
                     ],
                   );
