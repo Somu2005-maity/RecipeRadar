@@ -106,9 +106,6 @@ flutter pub get
 flutter run -d chrome
 ```
 
-## 🔜 Coming next
-- Week 4: Provider, saved favourites and release
-
 ## 🙏 Credits
 Recipe data and images from [TheMealDB](https://www.themealdb.com/) · Built during the [SkillMe](https://www.skill-meintern.in) Flutter internship
 
