@@ -121,11 +121,11 @@ Recipe data and images from [TheMealDB](https://www.themealdb.com/) · Built dur
 
 | Book Cover | Discover (Dark Mode) |
 | :---: | :---: |
-| ![Book Cover](screenshots/book_cover.png) | ![Discover](screenshots/discover.png) |
+| ![Book Cover](Screenshots/book_cover.png) | ![Discover](Screenshots/discover.png) |
 
 | Recipe Details | More Menu |
 | :---: | :---: |
-| ![Recipe Details](screenshots/detail.png) | ![More Menu](screenshots/more.png) |
+| ![Recipe Details](Screenshots/detail.png) | ![More Menu](Screenshots/more.png) |
 
 ---
 
