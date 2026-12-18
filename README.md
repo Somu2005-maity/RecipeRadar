@@ -13,7 +13,7 @@ A modern Flutter recipe discovery and meal-planning app with a **Book of Recipes
 - **Discover & Filter**: Search recipes by name and filter by category chips.
 - **Add Recipe**: Create and save custom recipes with ingredients, calories (`kcal`), and step-by-step cooking instructions.
 - **Recipe Details**: Collapsible hero image, checkable ingredients list, calorie badge, and numbered cooking instructions.
-- **Favourites**: Save/unsave recipes with a live badge counter on the navigation bar.
+- **Favourites (Week 4 — Provider & Offline)**: Managed via `FavouritesProvider` (`ChangeNotifierProvider`) and persisted locally with `SharedPreferences` so saved recipes work offline and survive restarts.
 - **Calorie Calculator & Everyday Food Tracker**: Calculate total meal calories by servings and log daily meals (`Breakfast`, `Lunch`, `Dinner`, `Snack`).
 - **Activity History**: Track login history, recently viewed recipes, and newly added recipes.
 - **Weekly Meal & To-Do**: Plan weekly meals (`Monday`–`Sunday`) with portion counts and completion checkboxes.
