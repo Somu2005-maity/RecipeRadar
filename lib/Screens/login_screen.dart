@@ -26,6 +26,7 @@ class _LoginScreenState extends State<LoginScreen>
   bool _obscurePassword = true;
   bool _awaitingOtp = false;
   String _generatedOtp = '';
+  int _otpAttempts = 0;
   late final AnimationController _animController;
   late final Animation<double> _fadeIn;
   late final Animation<Offset> _slideUp;
@@ -74,6 +75,7 @@ class _LoginScreenState extends State<LoginScreen>
     setState(() {
       _generatedOtp = code;
       _awaitingOtp = true;
+      _otpAttempts = 0;
       _otpController.clear();
     });
     ScaffoldMessenger.of(context).showSnackBar(
@@ -89,9 +91,23 @@ class _LoginScreenState extends State<LoginScreen>
       if (_otpController.text.trim() == _generatedOtp) {
         _enterApp(userEmail: _emailController.text.trim());
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid OTP. Please try again.')),
-        );
+        setState(() => _otpAttempts++);
+        if (_otpAttempts >= 3) {
+          _sendOtp();
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Too many wrong attempts. A new OTP has been sent.'),
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Invalid OTP (${3 - _otpAttempts} attempts left).',
+              ),
+            ),
+          );
+        }
       }
       return;
     }
@@ -221,8 +237,11 @@ class _LoginScreenState extends State<LoginScreen>
                                     if (v == null || v.isEmpty) {
                                       return 'Please enter your password';
                                     }
-                                    if (v.length < 4) {
-                                      return 'Password must be at least 4 characters';
+                                    if (v.length < 6) {
+                                      return 'Password must be at least 6 characters';
+                                    }
+                                    if (!RegExp(r'\d').hasMatch(v)) {
+                                      return 'Include at least 1 number for safety';
                                     }
                                     return null;
                                   },
