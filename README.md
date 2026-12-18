@@ -81,6 +81,8 @@ Built by **Somu Maity** as part of the **SkillMe Flutter Internship Program** (W
 lib/
 ├── main.dart
 ├── Models/recipe.dart              (fromJson added)
+├── Providers/
+│   └── favourites_provider.dart       # ChangeNotifier + SharedPreferences offline favourites
 ├── Services/recipe_api.dart        NEW - HTTP requests and error handling
 ├── Screens/
 │   ├── main_screen.dart
@@ -160,6 +162,8 @@ lib/
 │   └── recipes.dart                   # Built-in recipe dataset
 ├── Models/
 │   └── recipe.dart                    # Recipe data model (with calories)
+├── Providers/
+│   └── favourites_provider.dart       # ChangeNotifier + SharedPreferences offline favourites
 ├── Services/
 │   └── meal_api_service.dart          # TheMealDB HTTP REST API client
 ├── Screens/
@@ -184,7 +188,9 @@ lib/
 
 ---
 
-## 🛠️ Built With
+## 🛠️ Built With & Credits
 - **Flutter** & **Material 3**
-- **Provider** & **Shared Preferences**
-- **HTTP**
+- **Provider** (`provider`) for state management
+- **Shared Preferences** (`shared_preferences`) for offline favourites persistence
+- **HTTP** (`http`) for live recipe fetching
+- **Recipe Data & Images**: Powered by [TheMealDB API](https://www.themealdb.com/)
